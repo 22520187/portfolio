@@ -1,0 +1,118 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.category-card {
+  padding: 1.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  transition: border-color var(--transition-fast);
+}
+
+.category-card:hover {
+  border-color: rgba(var(--color-accent-rgb), 0.35);
+}
+
+.category-header {
+  margin-bottom: 1.25rem;
+}
+
+.category-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.category-subtitle {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.techtag {
+  text-align: left;
+  max-width: 100%;
+  padding: 0.65rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--tech-color) 38%, transparent);
+  background: color-mix(in srgb, var(--tech-color) 10%, transparent);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.techtag-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.primary-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.level-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tech-color) 18%, transparent);
+  color: var(--color-text-muted);
+}
+
+.techtag-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  max-width: 310px;
+  transition:
+    max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    margin-top 0.35s ease;
+}
+
+.techtag-details p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.techtag:hover,
+.techtag.expanded {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tech-color) 72%, transparent);
+  background: color-mix(in srgb, var(--tech-color) 15%, var(--color-surface-elevated));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tech-color) 28%, transparent),
+    0 12px 26px var(--color-shadow);
+}
+
+.techtag:hover .techtag-details,
+.techtag.expanded .techtag-details {
+  max-height: 160px;
+  opacity: 1;
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

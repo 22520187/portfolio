@@ -1,0 +1,70 @@
+<section class="section-shell" id="about">
+  <header class="section-header-floating">
+    <div class="section-header-inner">
+      <span class="section-tag">{{ about().tag }}</span>
+      <h2 class="section-title">{{ about().title }}</h2>
+    </div>
+  </header>
+
+  <div class="about-grid">
+    <div class="about-main">
+      @for (block of about().blocks; track block.title) {
+        <article class="about-block">
+          <h3>{{ block.title }}</h3>
+          @for (paragraph of block.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </article>
+      }
+
+      <div class="credentials-grid">
+        <div class="credential-group">
+          <h3 class="credential-heading">Education</h3>
+          @for (edu of about().education; track edu.degree) {
+            <article class="credential-card">
+              <div class="credential-top">
+                <h4>{{ edu.degree }}</h4>
+                <span class="credential-badge">{{ edu.period }}</span>
+              </div>
+              <p class="credential-org">
+                {{ edu.school }}
+                @if (edu.gpa) {
+                  <span aria-hidden="true">•</span>
+                  <strong class="credential-score">{{ edu.gpa }}</strong>
+                }
+              </p>
+              <p class="credential-detail">{{ edu.highlights }}</p>
+            </article>
+          }
+        </div>
+
+        <div class="credential-group">
+          <h3 class="credential-heading">Certifications &amp; English</h3>
+          @for (cert of about().certifications; track cert.name) {
+            <article class="credential-card">
+              <div class="credential-top">
+                <h4>{{ cert.name }}</h4>
+                <span class="credential-badge">{{ cert.scoreOrLevel }}</span>
+              </div>
+              <p class="credential-org">
+                {{ cert.issuer }} <span aria-hidden="true">•</span> {{ cert.year }}
+              </p>
+              @if (cert.note) {
+                <p class="credential-detail">{{ cert.note }}</p>
+              }
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+
+    <aside class="about-kpis" aria-label="Key highlights">
+      @for (kpi of about().kpis; track kpi.label) {
+        <div class="kpi-card">
+          <h3>{{ kpi.value }}</h3>
+          <span>{{ kpi.label }}</span>
+        </div>
+      }
+    </aside>
+  </div>
+</section>

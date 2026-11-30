@@ -1,0 +1,49 @@
+<section class="section-shell" id="experience">
+  <header class="section-header-floating">
+    <div class="section-header-inner">
+      <span class="section-tag">{{ experience().tag }}</span>
+      <h2 class="section-title">{{ experience().title }}</h2>
+    </div>
+  </header>
+
+  <p class="section-lead">{{ experience().description }}</p>
+
+  <div class="timeline">
+    @for (item of experience().items; track item.id) {
+      <article class="timeline-item">
+        <div class="timeline-marker" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">{{ item.role }}</h3>
+              <p class="timeline-company">
+                {{ item.company }} <span aria-hidden="true">•</span> {{ item.location }}
+              </p>
+            </div>
+            <div class="timeline-meta">
+              <span class="period-pill">{{ item.period }}</span>
+              <span class="type-pill">{{ item.type }}</span>
+            </div>
+          </div>
+
+          <p class="timeline-summary">{{ item.summary }}</p>
+
+          <ul class="timeline-highlights">
+            @for (highlight of item.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+
+          <div class="timeline-tags">
+            @for (tech of item.technologies; track tech.name) {
+              <span class="tech-badge" [style.--tech-color]="tech.color">
+                <span class="tech-dot" aria-hidden="true"></span>
+                {{ tech.name }}
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

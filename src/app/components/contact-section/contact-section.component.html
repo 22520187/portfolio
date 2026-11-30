@@ -1,0 +1,136 @@
+<section class="section-shell contact-shell" id="contact">
+  <header class="section-header-floating">
+    <div class="section-header-inner">
+      <span class="section-tag">{{ contact().tag }}</span>
+      <h2 class="section-title">{{ contact().title }}</h2>
+    </div>
+  </header>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="availability-chip">
+        <span class="dot" aria-hidden="true"></span>
+        {{ contact().availability }}
+      </div>
+
+      <h3 class="contact-headline">{{ contact().headline }}</h3>
+      <p class="contact-desc">{{ contact().description }}</p>
+
+      <div class="contact-cards">
+        <div class="info-card">
+          <span class="info-label">Direct Email</span>
+          <strong class="info-value">{{ contact().email }}</strong>
+          <div class="info-actions">
+            <a
+              class="btn-primary"
+              [href]="'mailto:' + contact().email + '?subject=Job%20Opportunity%20-%20Portfolio'"
+            >
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5l-8-5V6l8 5l8-5z" />
+              </svg>
+              Email Me
+            </a>
+            <button type="button" class="btn-secondary" (click)="copyEmail()">
+              {{ copiedEmail() ? 'Copied!' : 'Copy Address' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-mini">
+            <span class="info-label">Location</span>
+            <strong class="info-value">{{ contact().location }}</strong>
+          </div>
+          <div class="info-mini">
+            <span class="info-label">Response Time</span>
+            <strong class="info-value">{{ contact().responseTime }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        @for (link of socialLinks(); track link.label) {
+          @if (!link.isEmail) {
+            <a
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              {{ link.label }}
+            </a>
+          }
+        }
+      </div>
+    </div>
+
+    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-header">
+        <h3>Send a Quick Message</h3>
+        <span class="mock-pill">Mock Form Preview</span>
+      </div>
+
+      <div class="field">
+        <label for="contact-name">Your Name</label>
+        <input
+          id="contact-name"
+          type="text"
+          formControlName="name"
+          placeholder="e.g. Nguyen Van A"
+        />
+        @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+          <span class="error-text">Please enter your name (at least 2 characters).</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="contact-email">Your Email</label>
+        <input
+          id="contact-email"
+          type="email"
+          formControlName="email"
+          placeholder="recruiter@company.com"
+        />
+        @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+          <span class="error-text">Please enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="contact-subject">Subject</label>
+        <input
+          id="contact-subject"
+          type="text"
+          formControlName="subject"
+          placeholder="Interview invitation / Backend Engineer role"
+        />
+        @if (contactForm.controls.subject.touched && contactForm.controls.subject.invalid) {
+          <span class="error-text">Please enter a subject.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          rows="4"
+          formControlName="message"
+          placeholder="Tell me about the team, role, or project..."
+        ></textarea>
+        @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+          <span class="error-text">Please enter a message (at least 10 characters).</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-primary submit-btn">
+        Send Message
+      </button>
+
+      @if (submitted()) {
+        <div class="success-banner" role="status">
+          Message captured (mock preview). For real contact, click <strong>Email Me</strong>!
+        </div>
+      }
+    </form>
+  </div>
+</section>

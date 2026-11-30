@@ -1,0 +1,43 @@
+<section class="section-shell" id="skills">
+  <header class="section-header-floating">
+    <div class="section-header-inner">
+      <span class="section-tag">{{ skills().tag }}</span>
+      <h2 class="section-title">{{ skills().title }}</h2>
+    </div>
+  </header>
+
+  <p class="section-lead">{{ skills().description }}</p>
+
+  <div class="skills-grid">
+    @for (category of skills().categories; track category.id) {
+      <article class="category-card">
+        <div class="category-header">
+          <h3 class="category-title">{{ category.title }}</h3>
+          <span class="category-subtitle">{{ category.subtitle }}</span>
+        </div>
+
+        <div class="category-pills">
+          @for (skill of category.skills; track skill.id) {
+            <button
+              type="button"
+              class="techtag"
+              [class.expanded]="activeSkillId() === skill.id"
+              [style.--tech-color]="skill.color"
+              (click)="toggleSkill(skill.id)"
+              [attr.aria-expanded]="activeSkillId() === skill.id"
+            >
+              <div class="techtag-header">
+                <span class="tech-dot" aria-hidden="true"></span>
+                <span class="primary-text">{{ skill.name }}</span>
+                <span class="level-chip">{{ skill.level }}</span>
+              </div>
+              <div class="techtag-details">
+                <p>{{ skill.detail }}</p>
+              </div>
+            </button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
