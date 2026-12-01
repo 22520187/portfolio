@@ -3,6 +3,7 @@ import { AboutSectionComponent } from './components/about-section/about-section.
 import { ArchitectureSectionComponent } from './components/architecture-section/architecture-section.component';
 import { ContactSectionComponent } from './components/contact-section/contact-section.component';
 import { ExperienceSectionComponent } from './components/experience-section/experience-section.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ProjectsSectionComponent } from './components/projects-section/projects-section.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
@@ -22,6 +23,7 @@ import { ThemeService } from './services/theme.service';
     ProjectsSectionComponent,
     SkillsSectionComponent,
     ContactSectionComponent,
+    FooterComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -32,7 +34,6 @@ export class App implements AfterViewInit {
 
   readonly data = PORTFOLIO_MOCK_DATA;
   readonly activeSection = signal<string>('home');
-  readonly currentYear = new Date().getFullYear();
 
   ngAfterViewInit(): void {
     if (typeof IntersectionObserver === 'undefined') {

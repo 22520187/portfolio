@@ -160,6 +160,7 @@ export interface ContactData {
   location: string;
   availability: string;
   responseTime: string;
+  web3formsAccessKey?: string;
 }
 
 export interface PortfolioData {

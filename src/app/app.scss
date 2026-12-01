@@ -62,36 +62,6 @@
   padding-bottom: 3rem;
 }
 
-.site-footer {
-  max-width: 1120px;
-  margin: 2rem auto 0;
-  padding: 1.5rem 2rem 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.back-to-top {
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-.back-to-top:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 1280px) {
-  .site-footer {
-    margin: 2rem 2rem 0 7.25rem;
-    padding: 1.5rem 0 1rem;
-  }
-}
-
 @media (max-width: 768px) {
   .top-quick-actions {
     top: 1rem;
@@ -100,9 +70,5 @@
 
   .theme-toggle-btn span {
     display: none;
-  }
-
-  .site-footer {
-    margin: 2rem 1rem 0;
   }
 }

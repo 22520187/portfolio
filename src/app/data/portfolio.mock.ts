@@ -28,7 +28,7 @@ export const PORTFOLIO_MOCK_DATA: PortfolioData = {
     },
     {
       label: 'Email Me',
-      url: 'mailto:dangbui2004123@gmail.com?subject=IT%20Opportunity%20-%20Portfolio%20Inquiry',
+      url: '#contact',
       icon: 'email',
       isEmail: true,
     },
@@ -39,7 +39,7 @@ export const PORTFOLIO_MOCK_DATA: PortfolioData = {
     role: 'Backend & Full Stack Software Engineer',
     tagline:
       'Full Stack Software Engineer with 1+ years of hands-on experience building production-grade banking systems for Eximbank at FPT Information System, specializing in Java, Spring Boot 3, Kafka, Redis, and Angular.',
-    email: 'dangbui2004123@gmail.com',
+    email: '22520187@gm.uit.edu.vn',
     location: 'Binh Tan, HCMC, Vietnam',
     availability: 'Open to Backend & Full Stack Software Engineer Roles',
     cvUrl: '/cv/Bui_Khanh_Dang_Resume_v1.pdf.pdf',
@@ -518,10 +518,12 @@ export const PORTFOLIO_MOCK_DATA: PortfolioData = {
     headline: 'Open to Backend Developer (Java / Spring Boot) & Full Stack Engineer roles.',
     description:
       'I am based in Binh Tan, Ho Chi Minh City and ready to contribute to engineering teams building scalable APIs, Fintech/Banking platforms, or modern Angular web applications.',
-    email: 'dangbui2004123@gmail.com',
+    email: '22520187@gm.uit.edu.vn',
     phone: '+84 917 475 473',
     location: 'Binh Tan, HCMC, Vietnam',
     availability: 'Available for Full-Time • Backend / Full Stack (Java, Spring Boot, Angular)',
     responseTime: 'Phone: +84 917 475 473 • Replies within 24h',
+    // Get a free Access Key at https://web3forms.com (enter your Gmail to receive messages directly)
+    web3formsAccessKey: '1dd0c974-96d5-4676-b999-4bb921d414bc',
   },
 };

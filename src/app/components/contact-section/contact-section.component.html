@@ -21,15 +21,6 @@
           <span class="info-label">Direct Email</span>
           <strong class="info-value">{{ contact().email }}</strong>
           <div class="info-actions">
-            <a
-              class="btn-primary"
-              [href]="'mailto:' + contact().email + '?subject=Job%20Opportunity%20-%20Portfolio'"
-            >
-              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
-                <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5l-8-5V6l8 5l8-5z" />
-              </svg>
-              Email Me
-            </a>
             <button type="button" class="btn-secondary" (click)="copyEmail()">
               {{ copiedEmail() ? 'Copied!' : 'Copy Address' }}
             </button>
@@ -67,8 +58,20 @@
     <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
       <div class="form-header">
         <h3>Send a Quick Message</h3>
-        <span class="mock-pill">Mock Form Preview</span>
+        <span class="mock-pill" [class.live-pill]="isWeb3FormsConfigured()">
+          {{ isWeb3FormsConfigured() ? 'Direct Email Delivery' : 'Needs Web3Forms Key' }}
+        </span>
       </div>
+
+      <!-- Honeypot field for anti-spam -->
+      <input
+        type="text"
+        formControlName="botcheck"
+        class="honeypot-field"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
 
       <div class="field">
         <label for="contact-name">Your Name</label>
@@ -122,13 +125,24 @@
         }
       </div>
 
-      <button type="submit" class="btn-primary submit-btn">
-        Send Message
+      <button
+        type="submit"
+        class="btn-primary submit-btn"
+        [disabled]="submitStatus() === 'submitting'"
+      >
+        {{ submitStatus() === 'submitting' ? 'Sending...' : 'Send Message' }}
       </button>
 
-      @if (submitted()) {
+      @if (submitStatus() === 'success') {
         <div class="success-banner" role="status">
-          Message captured (mock preview). For real contact, click <strong>Email Me</strong>!
+          {{ statusMessage() }}
+        </div>
+      }
+
+      @if (submitStatus() === 'error') {
+        <div class="error-banner" role="alert">
+          <p>{{ statusMessage() }}</p>
+          <a class="fallback-link" [href]="buildMailtoHref()">Open in Email App →</a>
         </div>
       }
     </form>

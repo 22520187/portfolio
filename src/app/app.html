@@ -28,7 +28,7 @@
 
   <a
     class="quick-email-btn"
-    [href]="'mailto:' + data.contact.email + '?subject=IT%20Opportunity%20-%20Portfolio'"
+    href="#contact"
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5l-8-5V6l8 5l8-5z" />
@@ -46,8 +46,11 @@
   <app-skills-section [skills]="data.skills" />
   <app-contact-section [contact]="data.contact" [socialLinks]="data.socialLinks" />
 
-  <footer class="site-footer">
-    <p>© {{ currentYear }} {{ data.brandTitle }} • Built with Angular</p>
-    <a href="#home" class="back-to-top">Back to top ↑</a>
-  </footer>
+  <app-footer
+    [brandTitle]="data.brandTitle"
+    [hero]="data.hero"
+    [navItems]="data.navItems"
+    [socialLinks]="data.socialLinks"
+    [contact]="data.contact"
+  />
 </main>
