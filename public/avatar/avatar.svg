@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bùi Khánh Đang Avatar">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f1a24" />
+      <stop offset="55%" stop-color="#14141b" />
+      <stop offset="100%" stop-color="#221926" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d4a5c7" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#d4a5c7" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c3de" />
+      <stop offset="100%" stop-color="#b97da9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bgGrad)" />
+  <rect width="400" height="400" fill="url(#glowGrad)" />
+
+  <!-- Subtle dot pattern -->
+  <g fill="#ffffff" fill-opacity="0.06">
+    <circle cx="48" cy="48" r="2" /><circle cx="96" cy="48" r="2" /><circle cx="304" cy="48" r="2" /><circle cx="352" cy="48" r="2" />
+    <circle cx="48" cy="96" r="2" /><circle cx="352" cy="96" r="2" />
+    <circle cx="48" cy="304" r="2" /><circle cx="352" cy="304" r="2" />
+    <circle cx="48" cy="352" r="2" /><circle cx="352" cy="352" r="2" />
+  </g>
+
+  <!-- Outer halo ring -->
+  <circle cx="200" cy="186" r="118" fill="none" stroke="url(#accentGrad)" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 8" />
+
+  <!-- Developer silhouette -->
+  <circle cx="200" cy="146" r="54" fill="url(#accentGrad)" fill-opacity="0.9" />
+  <path d="M98 334 C104 258, 146 226, 200 226 C254 226, 296 258, 302 334 Z" fill="url(#accentGrad)" fill-opacity="0.88" />
+
+  <!-- Monogram badge -->
+  <rect x="160" y="294" width="80" height="30" rx="15" fill="#0d0d12" fill-opacity="0.82" stroke="#d4a5c7" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="200" y="314" text-anchor="middle" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">KD</text>
+</svg>

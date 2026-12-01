@@ -20,6 +20,9 @@ export interface HeroData {
   location: string;
   availability: string;
   cvUrl: string;
+  avatarUrl: string;
+  avatarName: string;
+  avatarTitle: string;
 }
 
 export interface AboutBlock {

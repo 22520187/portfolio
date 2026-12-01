@@ -54,26 +54,20 @@
     </div>
   </div>
 
-  <!-- Atmospheric code & system blueprint visual -->
-  <div class="hero-visual" aria-hidden="true">
-    <div class="blueprint-card">
-      <div class="blueprint-topbar">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="blueprint-file">system.architecture.ts</span>
+  <!-- Framed avatar card -->
+  <div class="hero-visual">
+    <figure class="avatar-card">
+      <div class="avatar-frame">
+        <img
+          [src]="hero().avatarUrl"
+          [alt]="hero().avatarName"
+          class="avatar-image"
+        />
       </div>
-      <pre class="blueprint-code"><code><span class="c-muted">// Portfolio Runtime Blueprint</span>
-<span class="c-accent">export const</span> engineer = &#123;
-  name: <span class="c-str">'{{ hero().name }}'</span>,
-  focus: [<span class="c-str">'Java / Spring Boot'</span>, <span class="c-str">'Angular'</span>, <span class="c-str">'Kafka &amp; Redis'</span>],
-  principles: [
-    <span class="c-str">'Clean Boundaries'</span>,
-    <span class="c-str">'Resilient APIs'</span>,
-    <span class="c-str">'Accessible UX'</span>
-  ],
-  status: <span class="c-ok">'READY_TO_BUILD'</span>
-&#125;;</code></pre>
-    </div>
+      <figcaption class="avatar-caption">
+        <h3 class="avatar-name">{{ hero().avatarName }}</h3>
+        <p class="avatar-title">{{ hero().avatarTitle }}</p>
+      </figcaption>
+    </figure>
   </div>
 </section>

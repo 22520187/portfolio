@@ -9,7 +9,7 @@
   <div class="projects-toolbar">
     <p class="section-lead">{{ projects().description }}</p>
 
-    <div class="filter-pills" role="group" aria-label="Filter projects by category">
+    <!-- <div class="filter-pills" role="group" aria-label="Filter projects by category">
       @for (filter of filters; track filter) {
         <button
           type="button"
@@ -20,16 +20,11 @@
           {{ filter }}
         </button>
       }
-    </div>
+    </div> -->
   </div>
 
   <div class="project-carousel">
-    <button
-      type="button"
-      class="project-arrow prev"
-      aria-label="Previous projects"
-      (click)="scrollTrack(-1)"
-    >
+    <button type="button" class="project-arrow prev" aria-label="Previous projects" (click)="scrollTrack(-1)">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M20 11v2H8l5.5 5.5l-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5L8 11z" />
       </svg>
@@ -37,79 +32,62 @@
 
     <div class="project-track" #projectTrack>
       @for (project of filteredProjects(); track project.id) {
-        <article class="project-slide">
-          <div class="card">
-            <div
-              class="image-container"
-              [style.background]="'linear-gradient(135deg, ' + project.accentFrom + '33, ' + project.accentTo + '44)'"
-            >
-              <div class="preview-overlay">
-                <div class="preview-header">
-                  <span class="preview-label">{{ project.previewLabel }}</span>
-                  <span class="preview-year">{{ project.year }}</span>
-                </div>
-                <div class="preview-metrics">
-                  @for (metric of project.previewMetrics; track metric) {
-                    <span class="metric-chip">{{ metric }}</span>
-                  }
-                </div>
+      <article class="project-slide">
+        <div class="card">
+          <div class="image-container"
+            [style.background]="'linear-gradient(135deg, ' + project.accentFrom + '33, ' + project.accentTo + '44)'">
+            <div class="preview-overlay">
+              <div class="preview-header">
+                <span class="preview-label">{{ project.previewLabel }}</span>
+                <span class="preview-year">{{ project.year }}</span>
               </div>
-            </div>
-
-            <div class="card-content">
-              <div class="card-title-row">
-                <h3 class="card-title">{{ project.title }}</h3>
-                <span class="category-chip">{{ project.category }}</span>
-              </div>
-
-              <p class="card-description">{{ project.description }}</p>
-
-              <div class="card-contribution">
-                <span class="card-contribution-title">Key Contribution</span>
-                <p class="card-contribution-description">{{ project.contribution }}</p>
-              </div>
-
-              <div class="card-tags">
-                @for (tag of project.tags; track tag.name) {
-                  <span class="tech-badge" [style.--tech-color]="tag.color">
-                    <span class="tech-dot" aria-hidden="true"></span>
-                    {{ tag.name }}
-                  </span>
+              <div class="preview-metrics">
+                @for (metric of project.previewMetrics; track metric) {
+                <span class="metric-chip">{{ metric }}</span>
                 }
-              </div>
-
-              <div class="card-buttons">
-                @if (project.demoUrl) {
-                  <a
-                    [href]="project.demoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary"
-                  >
-                    Live Demo
-                  </a>
-                }
-                <a
-                  [href]="project.githubUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-secondary"
-                >
-                  View on GitHub
-                </a>
               </div>
             </div>
           </div>
-        </article>
+
+          <div class="card-content">
+            <div class="card-title-row">
+              <h3 class="card-title">{{ project.title }}</h3>
+              <span class="category-chip">{{ project.category }}</span>
+            </div>
+
+            <p class="card-description">{{ project.description }}</p>
+
+            <div class="card-contribution">
+              <span class="card-contribution-title">Key Contribution</span>
+              <p class="card-contribution-description">{{ project.contribution }}</p>
+            </div>
+
+            <div class="card-tags">
+              @for (tag of project.tags; track tag.name) {
+              <span class="tech-badge" [style.--tech-color]="tag.color">
+                <span class="tech-dot" aria-hidden="true"></span>
+                {{ tag.name }}
+              </span>
+              }
+            </div>
+
+            <div class="card-buttons">
+              @if (project.demoUrl) {
+              <a [href]="project.demoUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Live Demo
+              </a>
+              }
+              <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                View on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
       }
     </div>
 
-    <button
-      type="button"
-      class="project-arrow next"
-      aria-label="Next projects"
-      (click)="scrollTrack(1)"
-    >
+    <button type="button" class="project-arrow next" aria-label="Next projects" (click)="scrollTrack(1)">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M4 11v2h12l-5.5 5.5l1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5L16 11z" />
       </svg>

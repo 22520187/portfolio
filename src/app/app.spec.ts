@@ -30,6 +30,12 @@ describe('App', () => {
       expect(compiled.querySelector(`#${sectionId}`)).toBeTruthy();
     }
 
+    const avatarCard = compiled.querySelector('#home .avatar-card');
+    expect(avatarCard?.textContent).toContain(PORTFOLIO_MOCK_DATA.hero.avatarName);
+    expect(avatarCard?.textContent).toContain(PORTFOLIO_MOCK_DATA.hero.avatarTitle);
+    const avatarImg = avatarCard?.querySelector('img') as HTMLImageElement;
+    expect(avatarImg?.getAttribute('src')).toBe(PORTFOLIO_MOCK_DATA.hero.avatarUrl);
+
     const aboutText = compiled.querySelector('#about')?.textContent ?? '';
     expect(aboutText).toContain(PORTFOLIO_MOCK_DATA.about.education[0].degree);
     expect(aboutText).toContain(PORTFOLIO_MOCK_DATA.about.certifications[0].name);

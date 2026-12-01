@@ -34,15 +34,19 @@ export const PORTFOLIO_MOCK_DATA: PortfolioData = {
     },
   ],
   hero: {
-    eyebrow: 'BINH TAN, HCMC • 1+ YEARS EXPERIENCE • JAVA / SPRING BOOT',
+    eyebrow: 'Ho Chi Minh City, VN • 1+ YEARS EXPERIENCE • JAVA / SPRING BOOT',
     name: 'Bui Khanh Dang',
     role: 'Backend & Full Stack Software Engineer',
     tagline:
       'Full Stack Software Engineer with 1+ years of hands-on experience building production-grade banking systems for Eximbank at FPT Information System, specializing in Java, Spring Boot 3, Kafka, Redis, and Angular.',
     email: '22520187@gm.uit.edu.vn',
-    location: 'Binh Tan, HCMC, Vietnam',
+    location: 'Ho Chi Minh City, VN',
     availability: 'Open to Backend & Full Stack Software Engineer Roles',
     cvUrl: '/cv/Bui_Khanh_Dang_Resume_v1.pdf.pdf',
+    // Replace with your real portrait photo in public/avatar/ (e.g. '/avatar/avatar.jpg')
+    avatarUrl: '/avatar/avatar1.jpg',
+    avatarName: 'Bùi Khánh Đang',
+    avatarTitle: 'Full Stack Software Engineer @ FPT IS',
   },
   about: {
     tag: 'ABOUT ME',
@@ -517,10 +521,10 @@ export const PORTFOLIO_MOCK_DATA: PortfolioData = {
     title: "Let's build reliable backend & full-stack systems.",
     headline: 'Open to Backend Developer (Java / Spring Boot) & Full Stack Engineer roles.',
     description:
-      'I am based in Binh Tan, Ho Chi Minh City and ready to contribute to engineering teams building scalable APIs, Fintech/Banking platforms, or modern Angular web applications.',
+      'I am based in Ho Chi Minh City and ready to contribute to engineering teams building scalable APIs, Fintech/Banking platforms, or modern Angular web applications.',
     email: '22520187@gm.uit.edu.vn',
     phone: '+84 917 475 473',
-    location: 'Binh Tan, HCMC, Vietnam',
+    location: 'Ho Chi Minh City, VN',
     availability: 'Available for Full-Time • Backend / Full Stack (Java, Spring Boot, Angular)',
     responseTime: 'Phone: +84 917 475 473 • Replies within 24h',
     // Get a free Access Key at https://web3forms.com (enter your Gmail to receive messages directly)
